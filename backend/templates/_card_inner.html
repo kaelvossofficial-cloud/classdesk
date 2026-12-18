@@ -1,0 +1,239 @@
+<div
+  class="page-canvas {{ size_class }} {{ frame_class }} {{ template_class }} {{ typography_class }} {{ density_class }} {{ ink_saver_class }} {% if is_2up_slot %}is-2up-slot{% endif %}"
+  style="--accent: {{ accent_hex }}; --border-accent: {{ secondary_hex }}; --band-bg: {{ band_bg }}; --table-head-bg: {{ table_head_bg }}; --table-head-fg: {{ table_head_fg }};"
+>
+  {% if frame_data_uri %}
+  <img class="frame-bg" src="{{ frame_data_uri }}" alt="" />
+  {% endif %}
+
+  <div class="safe-content">
+    <div class="top-section">
+      {% if swiss_strip_uri %}
+      <img class="swiss-strip" src="{{ swiss_strip_uri }}" alt="" />
+      {% endif %}
+
+      <header class="card-header">
+        <div class="header-left">
+          {% if school_logo_uri %}
+          <img class="school-logo" src="{{ school_logo_uri }}" alt="School Crest" />
+          {% endif %}
+          <div class="school-meta">
+            <div class="school-title">{{ school.name }}</div>
+            {% if school.tagline %}
+            <div class="school-tagline">{{ school.tagline }}</div>
+            {% endif %}
+            {% if options.show_urdu_header and school.urdu_title %}
+            <div class="urdu-title urdu-line">{{ school.urdu_title }}</div>
+            {% endif %}
+            {% if school.address or school.phone %}
+            <div class="school-contact">
+              {{ school.address }}{% if school.address and school.phone %} · {% endif %}{{ school.phone }}
+            </div>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if template_id == 'swiss-editorial' %}
+        <div style="text-align: right; margin-right: 2mm;">
+          <div class="info-label">Overall</div>
+          <div class="swiss-hero-pct tabular-nums">{{ "%.1f"|format(student.percentage or 0) }}%</div>
+        </div>
+        {% endif %}
+
+        {% if options.show_photo %}
+        <div class="portrait-frame">
+          {% if student_photo_uri %}
+          <img
+            class="portrait-img"
+            src="{{ student_photo_uri }}"
+            alt="{{ student.student_name }}"
+            style="object-position: center {{ student.photo_position_y or 15 }}%;"
+          />
+          {% else %}
+          <div class="portrait-placeholder">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity: 0.45; margin-bottom: 1mm;">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+            </svg>
+            <div class="portrait-initials">{{ student_initials }}</div>
+          </div>
+          {% endif %}
+        </div>
+        {% endif %}
+      </header>
+
+      <div class="exam-banner">
+        <div class="card-doc-title">{{ batch.title }} — Academic Progress Report</div>
+        <div class="exam-session-pill tabular-nums">
+          {{ batch.class_name }}{% if batch.session_label %} · Session {{ batch.session_label }}{% endif %}
+        </div>
+      </div>
+
+      <section class="student-grid">
+        <div class="info-cell">
+          <div class="info-label">Student Name</div>
+          <div class="info-value name-clamp {% if (student.student_name|length) > 26 %}long-name{% endif %}">
+            {{ student.student_name }}
+          </div>
+        </div>
+        <div class="info-cell">
+          <div class="info-label">Father / Guardian</div>
+          <div class="info-value name-clamp {% if ((student.father_name or '')|length) > 26 %}long-name{% endif %}">
+            {{ student.father_name or "—" }}
+          </div>
+        </div>
+        <div class="info-cell">
+          <div class="info-label">Roll No</div>
+          <div class="info-value tabular-nums">{{ student.roll_no }}</div>
+        </div>
+        <div class="info-cell">
+          <div class="info-label">{% if options.show_attendance %}Attendance{% else %}Result{% endif %}</div>
+          <div class="info-value tabular-nums">
+            {% if options.show_attendance %}{{ student.attendance or "—" }}{% else %}{{ student.status }}{% endif %}
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="marks-table-wrap">
+      <table class="marks-table">
+        <thead>
+          <tr>
+            <th class="col-subj">Subject</th>
+            {% if has_any_practical %}
+            <th>Theory</th>
+            <th>Prac.</th>
+            {% endif %}
+            <th>Max</th>
+            <th>Obtained</th>
+            <th>Grade</th>
+            <th>High</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for subj in student.subject_results %}
+          <tr>
+            <td class="col-subj">{{ subj.label }}</td>
+            {% if has_any_practical %}
+            <td class="tabular-nums">{{ subj.display_theory }}</td>
+            <td class="tabular-nums">{{ subj.display_practical }}</td>
+            {% endif %}
+            <td class="tabular-nums">{{ subj.display_max }}</td>
+            <td class="tabular-nums">
+              {% if subj.kind == 'ABSENT' %}
+              <span class="pill-abs">ABS</span>
+              {% elif subj.kind == 'MEDICAL' %}
+              <span class="pill-med">MED</span>
+              {% else %}
+              <strong>{{ subj.display_obtained }}</strong>
+              {% endif %}
+            </td>
+            <td class="tabular-nums">{{ subj.grade }}</td>
+            <td class="tabular-nums">{{ subject_highest.get(subj.key, "—") }}</td>
+            <td>
+              {% if subj.kind == 'ELECTIVE' %}
+              —
+              {% elif subj.kind == 'MEDICAL' %}
+              Leave
+              {% elif subj.kind == 'ABSENT' %}
+              <span style="color:#B91C1C;font-weight:600;">Absent</span>
+              {% elif subj.passed %}
+              Pass
+              {% else %}
+              <span style="color:#B91C1C;font-weight:600;">Fail</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td class="col-subj">Grand Total</td>
+            {% if has_any_practical %}
+            <td class="tabular-nums">—</td>
+            <td class="tabular-nums">—</td>
+            {% endif %}
+            <td class="tabular-nums">{{ student.total_max|int if student.total_max == (student.total_max|int) else student.total_max }}</td>
+            <td class="tabular-nums">{{ student.total_obtained|int if student.total_obtained == (student.total_obtained|int) else student.total_obtained }}</td>
+            <td class="tabular-nums">{{ student.grade }}</td>
+            <td class="tabular-nums">{{ benchmarks.class_highest }}%</td>
+            <td>{{ student.status }}</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="bottom-section">
+      <section class="summary-strip">
+        <div class="kpi-box">
+          <div class="kpi-label">Total Marks</div>
+          <div class="kpi-val tabular-nums">
+            {{ student.total_obtained|int if student.total_obtained == (student.total_obtained|int) else student.total_obtained }}/{{ student.total_max|int if student.total_max == (student.total_max|int) else student.total_max }}
+          </div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Percentage</div>
+          <div class="kpi-val tabular-nums">{{ "%.1f"|format(student.percentage or 0) }}%</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Grade</div>
+          <div class="kpi-val">{{ student.grade }}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">{% if options.show_rank %}Class Rank{% else %}Class Avg{% endif %}</div>
+          <div class="kpi-val tabular-nums">
+            {% if options.show_rank %}{{ student_position_label }}{% else %}{{ benchmarks.class_average }}%{% endif %}
+          </div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Result</div>
+          <div class="kpi-val {% if student.status == 'Pass' %}status-pass{% elif student.status in ('Fail', 'Absent') %}status-fail{% endif %}">
+            {{ student.status }}
+          </div>
+        </div>
+      </section>
+
+      {% if options.show_remarks %}
+      <div class="remarks-box">
+        <strong>Class Teacher's Remarks:</strong>
+        {{ student.remarks or "Steady effort and commendable conduct during the academic term." }}
+      </div>
+      {% endif %}
+
+      {% if options.show_grading_key and grading_scale %}
+      <div class="grading-key tabular-nums">
+        <strong>Grading Key:</strong>
+        {% for tier in grading_scale %}
+        <span>{{ tier.grade }} ({{ tier.min }}%+)</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if options.show_signatures %}
+      <footer class="signatures-row">
+        <div class="sig-col">
+          <div class="sig-img-wrap">
+            {% if teacher_sig_uri %}
+            <img class="sig-img" src="{{ teacher_sig_uri }}" alt="Class Teacher Signature" />
+            {% endif %}
+          </div>
+          <div class="sig-line">Class Teacher</div>
+        </div>
+        <div class="sig-col">
+          <div class="sig-img-wrap">
+            {% if principal_sig_uri %}
+            <img class="sig-img" src="{{ principal_sig_uri }}" alt="Principal Signature" />
+            {% endif %}
+          </div>
+          <div class="sig-line">Principal</div>
+        </div>
+        <div class="sig-col">
+          <div class="sig-img-wrap"></div>
+          <div class="sig-line">Parent / Guardian</div>
+        </div>
+      </footer>
+      {% endif %}
+    </div>
+  </div>
+</div>

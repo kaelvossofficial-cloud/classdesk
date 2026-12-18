@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2-Up A5 Sheet</title>
+  <style>
+    @page {
+      size: 297mm 210mm;
+      margin: 0;
+    }
+    {{ font_face_css | safe }}
+    {{ base_css | safe }}
+    .sheet-2up {
+      width: 297mm;
+      height: 210mm;
+      display: flex;
+      flex-direction: row;
+      position: relative;
+      background: #ffffff;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+    .sheet-2up:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .cut-guide {
+      position: absolute;
+      left: 148.5mm;
+      top: 0;
+      bottom: 0;
+      border-left: 1px dashed #B5AEA4;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .slot-empty {
+      width: 148.5mm;
+      height: 210mm;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  {% for pair in pairs %}
+  <div class="sheet-2up">
+    <div class="cut-guide"></div>
+    {% for card_ctx in pair %}
+      {% if card_ctx %}
+        {% with
+          school=card_ctx.school,
+          student=card_ctx.student,
+          batch=card_ctx.batch,
+          options=card_ctx.options,
+          grading_scale=card_ctx.grading_scale,
+          benchmarks=card_ctx.benchmarks,
+          subject_highest=card_ctx.subject_highest,
+          has_any_practical=card_ctx.has_any_practical,
+          student_initials=card_ctx.student_initials,
+          student_position_label=card_ctx.student_position_label,
+          frame_data_uri=card_ctx.frame_data_uri,
+          swiss_strip_uri=card_ctx.swiss_strip_uri,
+          school_logo_uri=card_ctx.school_logo_uri,
+          student_photo_uri=card_ctx.student_photo_uri,
+          teacher_sig_uri=card_ctx.teacher_sig_uri,
+          principal_sig_uri=card_ctx.principal_sig_uri,
+          size_class=card_ctx.size_class,
+          frame_class=card_ctx.frame_class,
+          template_class=card_ctx.template_class,
+          typography_class=card_ctx.typography_class,
+          density_class=card_ctx.density_class,
+          ink_saver_class=card_ctx.ink_saver_class,
+          accent_hex=card_ctx.accent_hex,
+          secondary_hex=card_ctx.secondary_hex,
+          band_bg=card_ctx.band_bg,
+          table_head_bg=card_ctx.table_head_bg,
+          table_head_fg=card_ctx.table_head_fg,
+          template_id=card_ctx.template_id,
+          is_2up_slot=True
+        %}
+          {% include "_card_inner.html" %}
+        {% endwith %}
+      {% else %}
+        <div class="slot-empty"></div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% endfor %}
+</body>
+</html>

@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #FAF8F5;
+  --bg-surface: #FFFFFF;
+  --ink-primary: #1B1917;
+  --ink-muted: #6B655E;
+  --border-hairline: #E4DFD7;
+  --accent-primary: #14532D;
+  --accent-primary-hover: #0F3F22;
+  --accent-gold: #B48420;
+  --status-success: #15803D;
+  --status-warning: #B45309;
+  --status-error: #B91C1C;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Newsreader Variable", "Newsreader", Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.font-urdu {
+  font-family: "Noto Nastaliq Urdu", serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.studio-transition {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Modern Web Guidance: Native Modal Dialog Backdrop & Scroll Containment */
+dialog.editorial-dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-height: 92vh;
+  max-width: min(760px, 95vw);
+  width: 100%;
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  padding: 0;
+  box-shadow: 0 24px 60px rgba(27, 25, 23, 0.16);
+}
+
+dialog.editorial-dialog::backdrop {
+  background: rgba(27, 25, 23, 0.42);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Modern Web Guidance: Accessible Scrollable Sticky Data Table */
+.table-scroll-region {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(560px, 68vh);
+  container-type: inline-size;
+  border: 1px solid var(--border-hairline);
+  border-radius: 8px;
+  background: var(--bg-surface);
+}
+
+.table-scroll-region table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.table-scroll-region thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: #F4F1EA;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.table-scroll-region tbody th.sticky-col {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: #FFFFFF;
+}
+
+/* Modern Web Guidance: Fully Styled Native <progress> (Separated pseudo-elements) */
+progress.studio-progress {
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  width: 100%;
+  height: 10px;
+  border-radius: 1e5px;
+  background: #EAE5DC;
+}
+
+progress.studio-progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+progress.studio-progress::-webkit-progress-value {
+  background: var(--accent-primary);
+  border-radius: 1e5px;
+  transition: inline-size 250ms ease;
+}
+
+progress.studio-progress::-moz-progress-bar {
+  background: var(--accent-primary);
+  border-radius: 1e5px;
+  transition: inline-size 250ms ease;
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ batch.class_name }} — {{ batch.title }}</title>
+  <style>
+    @page {
+      size: {{ page_size_css }};
+      margin: 0;
+    }
+    {{ font_face_css | safe }}
+    {{ base_css | safe }}
+    {% if frame_data_uri %}
+    .has-frame-bg {
+      background-image: url("{{ frame_data_uri }}");
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+    }
+    {% endif %}
+  </style>
+</head>
+<body>
+  {% for card_ctx in cards %}
+    {% with
+      school=card_ctx.school,
+      student=card_ctx.student,
+      batch=card_ctx.batch,
+      options=card_ctx.options,
+      grading_scale=card_ctx.grading_scale,
+      benchmarks=card_ctx.benchmarks,
+      subject_highest=card_ctx.subject_highest,
+      has_any_practical=card_ctx.has_any_practical,
+      student_initials=card_ctx.student_initials,
+      student_position_label=card_ctx.student_position_label,
+      frame_data_uri="",
+      swiss_strip_uri=card_ctx.swiss_strip_uri,
+      school_logo_uri=card_ctx.school_logo_uri,
+      student_photo_uri=card_ctx.student_photo_uri,
+      teacher_sig_uri=card_ctx.teacher_sig_uri,
+      principal_sig_uri=card_ctx.principal_sig_uri,
+      size_class=card_ctx.size_class,
+      frame_class=card_ctx.frame_class ~ (" has-frame-bg" if frame_data_uri else ""),
+      template_class=card_ctx.template_class,
+      typography_class=card_ctx.typography_class,
+      density_class=card_ctx.density_class,
+      ink_saver_class=card_ctx.ink_saver_class,
+      accent_hex=card_ctx.accent_hex,
+      secondary_hex=card_ctx.secondary_hex,
+      band_bg=card_ctx.band_bg,
+      table_head_bg=card_ctx.table_head_bg,
+      table_head_fg=card_ctx.table_head_fg,
+      template_id=card_ctx.template_id,
+      is_2up_slot=False
+    %}
+      {% include "_card_inner.html" %}
+    {% endwith %}
+  {% endfor %}
+</body>
+</html>

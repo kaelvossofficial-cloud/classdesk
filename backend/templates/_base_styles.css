@@ -1,0 +1,775 @@
+/* ClassDesk Print-Locked Base Stylesheet (A4 / A5 / 2-Up A5) */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+html, body {
+  background: #ffffff;
+  color: #1B1917;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.32;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.font-classic .school-title,
+.font-classic .card-doc-title {
+  font-family: 'Cinzel', 'Playfair Display', 'Newsreader', Georgia, serif;
+}
+
+.font-modern .school-title,
+.font-modern .card-doc-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-friendly .school-title,
+.font-friendly .card-doc-title {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+.urdu-line {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 1.75;
+}
+
+/* Page Canvas & Size Locks */
+.page-canvas {
+  position: relative;
+  background: #ffffff;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+
+.page-canvas:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.page-canvas.size-a4 {
+  width: 210mm;
+  height: 297mm;
+}
+
+.page-canvas.size-a5 {
+  width: 148mm;
+  height: 210mm;
+}
+
+.page-canvas.is-2up-slot {
+  width: 148.5mm;
+  height: 210mm;
+  page-break-after: auto;
+  break-after: auto;
+}
+
+.frame-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.safe-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.bottom-section {
+  margin-top: auto;
+}
+
+/* Padding per paper size and template frame type (clears corner ornaments cleanly) */
+.size-a4.has-frame .safe-content {
+  padding: 36mm 26mm 44mm 26mm;
+}
+
+.size-a4.no-frame .safe-content {
+  padding: 15mm 16mm 14mm 16mm;
+}
+
+.size-a5.has-frame .safe-content,
+.is-2up-slot.has-frame .safe-content {
+  padding: 24mm 18mm 28mm 18mm;
+}
+
+.size-a5.no-frame .safe-content,
+.is-2up-slot.no-frame .safe-content {
+  padding: 9.5mm 10.5mm 9mm 10.5mm;
+}
+
+/* Swiss top strip */
+.swiss-strip {
+  width: 100%;
+  height: 11mm;
+  object-fit: cover;
+  border-radius: 2px;
+  margin-bottom: 3.5mm;
+}
+.size-a5 .swiss-strip,
+.is-2up-slot .swiss-strip {
+  height: 7mm;
+  margin-bottom: 2.2mm;
+}
+
+/* Header block */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3.5mm;
+  padding-bottom: 2.6mm;
+  border-bottom: 1.5px solid var(--accent, #1E3A5F);
+}
+
+.size-a5 .card-header,
+.is-2up-slot .card-header {
+  gap: 2.2mm;
+  padding-bottom: 1.8mm;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  min-width: 0;
+  flex: 1;
+}
+
+.school-logo {
+  width: 17mm;
+  height: 17mm;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.size-a5 .school-logo,
+.is-2up-slot .school-logo {
+  width: 11.5mm;
+  height: 11.5mm;
+}
+
+.school-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.school-title {
+  font-size: 14.5pt;
+  font-weight: 700;
+  color: var(--accent, #1E3A5F);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.size-a5 .school-title,
+.is-2up-slot .school-title {
+  font-size: 10pt;
+}
+
+.school-tagline {
+  font-size: 7.5pt;
+  color: #57534E;
+  margin-top: 0.5mm;
+}
+
+.school-contact {
+  font-size: 7pt;
+  color: #6B655E;
+  margin-top: 0.4mm;
+}
+
+.size-a5 .school-tagline,
+.is-2up-slot .school-tagline {
+  font-size: 6pt;
+}
+
+.size-a5 .school-contact,
+.is-2up-slot .school-contact {
+  font-size: 5.5pt;
+}
+
+.urdu-title {
+  font-size: 9.5pt;
+  color: var(--accent, #1E3A5F);
+  margin-top: 0.5mm;
+}
+
+.size-a5 .urdu-title,
+.is-2up-slot .urdu-title {
+  font-size: 7pt;
+}
+
+/* Portrait box — locked dimensions, face-safe center top */
+.portrait-frame {
+  width: 24mm;
+  height: 29mm;
+  border: 1px solid var(--border-accent, #C4962C);
+  border-radius: 3px;
+  overflow: hidden;
+  background: #F5F2EC;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tpl-storybook-doodles .portrait-frame,
+.tpl-meadow-mint .portrait-frame {
+  border-radius: 6px;
+}
+
+.size-a5 .portrait-frame,
+.is-2up-slot .portrait-frame {
+  width: 16.5mm;
+  height: 20mm;
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.portrait-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #6B655E;
+  background: #F5F2EC;
+}
+
+.portrait-initials {
+  font-weight: 700;
+  font-size: 11pt;
+  color: var(--accent, #1E3A5F);
+  letter-spacing: 0.04em;
+}
+
+.size-a5 .portrait-initials,
+.is-2up-slot .portrait-initials {
+  font-size: 8pt;
+}
+
+/* Exam Title Banner */
+.exam-banner {
+  margin-top: 2.5mm;
+  padding: 1.5mm 3mm;
+  background: var(--band-bg, #F4F1EA);
+  border-left: 3px solid var(--accent, #1E3A5F);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2mm;
+}
+
+.size-a5 .exam-banner,
+.is-2up-slot .exam-banner {
+  margin-top: 1.6mm;
+  padding: 1mm 2.2mm;
+}
+
+.card-doc-title {
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: #1B1917;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.size-a5 .card-doc-title,
+.is-2up-slot .card-doc-title {
+  font-size: 7.2pt;
+}
+
+.exam-session-pill {
+  font-size: 7.5pt;
+  font-weight: 600;
+  color: var(--accent, #1E3A5F);
+}
+
+.size-a5 .exam-session-pill,
+.is-2up-slot .exam-session-pill {
+  font-size: 6pt;
+}
+
+/* Student Info Grid */
+.student-grid {
+  margin-top: 2.4mm;
+  display: grid;
+  grid-template-columns: 1.45fr 1.25fr 0.75fr 0.8fr;
+  gap: 1.4mm 3mm;
+  padding: 2mm 2.8mm;
+  border: 1px solid #E4DFD7;
+  border-radius: 3px;
+  background: #FFFFFF;
+}
+
+.size-a5 .student-grid,
+.is-2up-slot .student-grid {
+  margin-top: 1.5mm;
+  padding: 1.3mm 2mm;
+  gap: 1mm 2mm;
+}
+
+.info-cell {
+  min-width: 0;
+}
+
+.info-label {
+  font-size: 6.4pt;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6B655E;
+  font-weight: 600;
+}
+
+.info-value {
+  font-size: 8.6pt;
+  font-weight: 600;
+  color: #1B1917;
+  margin-top: 0.3mm;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.info-value.name-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.18;
+}
+
+.info-value.long-name {
+  font-size: 7.6pt;
+}
+
+.size-a5 .info-label,
+.is-2up-slot .info-label {
+  font-size: 5.2pt;
+}
+
+.size-a5 .info-value,
+.is-2up-slot .info-value {
+  font-size: 6.6pt;
+}
+
+.size-a5 .info-value.long-name,
+.is-2up-slot .info-value.long-name {
+  font-size: 5.8pt;
+}
+
+/* Marks Table */
+.marks-table-wrap {
+  margin-top: 2.5mm;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.size-a5 .marks-table-wrap,
+.is-2up-slot .marks-table-wrap {
+  margin-top: 1.5mm;
+}
+
+table.marks-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #D6D0C4;
+}
+
+table.marks-table th {
+  background: var(--table-head-bg, var(--accent, #1E3A5F));
+  color: var(--table-head-fg, #FFFFFF);
+  font-size: 7.4pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 1.65mm 2mm;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  text-align: center;
+}
+
+table.marks-table th.col-subj {
+  text-align: left;
+}
+
+table.marks-table td {
+  font-size: 8pt;
+  padding: 1.25mm 2mm;
+  border: 1px solid #E4DFD7;
+  color: #1B1917;
+  text-align: center;
+  vertical-align: middle;
+}
+
+table.marks-table td.col-subj {
+  text-align: left;
+  font-weight: 500;
+}
+
+table.marks-table tbody tr:nth-child(even) {
+  background: #FAF9F6;
+}
+
+table.marks-table tfoot td {
+  background: var(--band-bg, #F4F1EA);
+  font-weight: 700;
+  font-size: 8.4pt;
+  border-top: 1.5px solid var(--accent, #1E3A5F);
+}
+
+/* Adaptive density classes for 9+, 12+, 14+ subjects & A5 lock */
+.density-standard table.marks-table th {
+  padding: 1.35mm 1.8mm;
+  font-size: 7pt;
+}
+.density-standard table.marks-table td {
+  padding: 1.2mm 1.8mm;
+  font-size: 7.8pt;
+}
+
+.density-compact table.marks-table th {
+  padding: 1.05mm 1.6mm;
+  font-size: 6.6pt;
+}
+.density-compact table.marks-table td {
+  padding: 0.9mm 1.6mm;
+  font-size: 7.2pt;
+}
+
+.density-ultra-compact table.marks-table th {
+  padding: 0.75mm 1.3mm;
+  font-size: 6pt;
+}
+.density-ultra-compact table.marks-table td {
+  padding: 0.65mm 1.3mm;
+  font-size: 6.6pt;
+  line-height: 1.12;
+}
+
+/* A5 specific table sizing */
+.size-a5 table.marks-table th,
+.is-2up-slot table.marks-table th {
+  font-size: 5.8pt;
+  padding: 1mm 1.2mm;
+}
+.size-a5 table.marks-table td,
+.is-2up-slot table.marks-table td {
+  font-size: 6.4pt;
+  padding: 0.9mm 1.2mm;
+}
+
+.size-a5.density-compact table.marks-table th,
+.is-2up-slot.density-compact table.marks-table th {
+  font-size: 5pt;
+  padding: 0.6mm 0.9mm;
+}
+.size-a5.density-compact table.marks-table td,
+.is-2up-slot.density-compact table.marks-table td {
+  font-size: 5.5pt;
+  padding: 0.55mm 0.9mm;
+}
+
+.size-a5.density-ultra-compact table.marks-table th,
+.is-2up-slot.density-ultra-compact table.marks-table th {
+  font-size: 4.6pt;
+  padding: 0.42mm 0.75mm;
+}
+.size-a5.density-ultra-compact table.marks-table td,
+.is-2up-slot.density-ultra-compact table.marks-table td {
+  font-size: 5pt;
+  padding: 0.36mm 0.75mm;
+  line-height: 1.04;
+}
+.size-a5.density-ultra-compact .sig-img-wrap,
+.is-2up-slot.density-ultra-compact .sig-img-wrap {
+  height: 5mm;
+}
+.size-a5.density-ultra-compact .grading-key,
+.is-2up-slot.density-ultra-compact .grading-key {
+  font-size: 4.5pt;
+  margin-top: 0.6mm;
+  padding-top: 0.5mm;
+}
+.size-a5.density-ultra-compact .remarks-box,
+.is-2up-slot.density-ultra-compact .remarks-box {
+  font-size: 5pt;
+  padding: 0.6mm 1.2mm;
+}
+
+/* Status pills inside table */
+.pill-abs {
+  display: inline-block;
+  padding: 0.3mm 1.4mm;
+  font-size: 6.6pt;
+  font-weight: 700;
+  color: #B91C1C;
+  background: rgba(185, 28, 28, 0.08);
+  border: 1px solid rgba(185, 28, 28, 0.25);
+  border-radius: 3px;
+}
+
+.pill-med {
+  display: inline-block;
+  padding: 0.3mm 1.4mm;
+  font-size: 6.6pt;
+  font-weight: 700;
+  color: #B45309;
+  background: rgba(180, 83, 9, 0.08);
+  border: 1px solid rgba(180, 83, 9, 0.25);
+  border-radius: 3px;
+}
+
+.size-a5 .pill-abs,
+.size-a5 .pill-med,
+.is-2up-slot .pill-abs,
+.is-2up-slot .pill-med {
+  font-size: 5pt;
+  padding: 0.15mm 0.9mm;
+}
+
+/* Summary KPI Strip */
+.summary-strip {
+  margin-top: 2.3mm;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.8mm;
+}
+
+.size-a5 .summary-strip,
+.is-2up-slot .summary-strip {
+  margin-top: 1.4mm;
+  gap: 1.2mm;
+}
+
+.kpi-box {
+  border: 1px solid #E4DFD7;
+  border-radius: 3px;
+  padding: 1.5mm 2mm;
+  background: #FFFFFF;
+  text-align: center;
+}
+
+.size-a5 .kpi-box,
+.is-2up-slot .kpi-box {
+  padding: 1mm 1.2mm;
+}
+
+.kpi-label {
+  font-size: 6pt;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #6B655E;
+  font-weight: 600;
+}
+
+.kpi-val {
+  font-size: 10pt;
+  font-weight: 700;
+  color: var(--accent, #1E3A5F);
+  margin-top: 0.3mm;
+}
+
+.size-a5 .kpi-label,
+.is-2up-slot .kpi-label {
+  font-size: 4.8pt;
+}
+
+.size-a5 .kpi-val,
+.is-2up-slot .kpi-val {
+  font-size: 7.4pt;
+}
+
+.kpi-val.status-pass {
+  color: #15803D;
+}
+.kpi-val.status-fail {
+  color: #B91C1C;
+}
+
+/* Remarks & Grading Key */
+.remarks-box {
+  margin-top: 2mm;
+  padding: 1.6mm 2.5mm;
+  border: 1px solid #E4DFD7;
+  border-radius: 3px;
+  background: #FAF9F6;
+  font-size: 7.8pt;
+}
+
+.size-a5 .remarks-box,
+.is-2up-slot .remarks-box {
+  margin-top: 1.2mm;
+  padding: 1mm 1.8mm;
+  font-size: 5.8pt;
+}
+
+.grading-key {
+  margin-top: 1.8mm;
+  font-size: 6.4pt;
+  color: #57534E;
+  border-top: 1px dashed #D6D0C4;
+  padding-top: 1.2mm;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2mm 3mm;
+}
+
+.size-a5 .grading-key,
+.is-2up-slot .grading-key {
+  margin-top: 1mm;
+  font-size: 5pt;
+  padding-top: 0.8mm;
+  gap: 0.6mm 1.8mm;
+}
+
+/* Signatures Footer */
+.signatures-row {
+  margin-top: 3mm;
+  padding-top: 1.5mm;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5mm;
+  align-items: end;
+}
+
+.size-a5 .signatures-row,
+.is-2up-slot .signatures-row {
+  margin-top: 1.6mm;
+  gap: 3mm;
+}
+
+.sig-col {
+  text-align: center;
+}
+
+.sig-img-wrap {
+  height: 11mm;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.6mm;
+}
+
+.size-a5 .sig-img-wrap,
+.is-2up-slot .sig-img-wrap {
+  height: 7.5mm;
+}
+
+.sig-img {
+  max-height: 100%;
+  max-width: 34mm;
+  object-fit: contain;
+}
+
+.sig-line {
+  border-top: 1px solid #1B1917;
+  padding-top: 0.8mm;
+  font-size: 7pt;
+  font-weight: 600;
+  color: #1B1917;
+}
+
+.size-a5 .sig-line,
+.is-2up-slot .sig-line {
+  font-size: 5.4pt;
+}
+
+/* Template-Specific Refinements */
+.tpl-storybook-doodles .exam-banner {
+  border-left: none;
+  border-radius: 4px;
+  background: var(--accent, #F5B82E);
+}
+.tpl-storybook-doodles .card-doc-title,
+.tpl-storybook-doodles .exam-session-pill {
+  color: #1B1917;
+}
+.tpl-storybook-doodles table.marks-table th {
+  background: var(--accent, #F5B82E);
+  color: #1B1917;
+}
+
+.tpl-swiss-editorial .card-header {
+  border-bottom: 2px solid #1B1917;
+}
+.tpl-swiss-editorial .exam-banner {
+  background: transparent;
+  border-left: none;
+  border-bottom: 1px solid #D6D0C4;
+  padding-left: 0;
+  padding-right: 0;
+}
+.tpl-swiss-editorial .swiss-hero-pct {
+  font-size: 19pt;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent, #2C3539);
+}
+.size-a5 .tpl-swiss-editorial .swiss-hero-pct,
+.is-2up-slot .tpl-swiss-editorial .swiss-hero-pct {
+  font-size: 13pt;
+}
+
+.tpl-meadow-mint .student-grid,
+.tpl-meadow-mint .kpi-box,
+.tpl-meadow-mint .remarks-box {
+  border-radius: 6px;
+}
+
+/* Ink-Saver Mode (overrides solid fills for 80% toner savings) */
+.ink-saver-active,
+.tpl-ink-saver-press {
+  --band-bg: #FFFFFF !important;
+  --table-head-bg: #FFFFFF !important;
+  --table-head-fg: #1B1917 !important;
+}
+.ink-saver-active .exam-banner,
+.tpl-ink-saver-press .exam-banner {
+  background: #FFFFFF !important;
+  border: 1px solid #1B1917 !important;
+  border-left: 3px solid #1B1917 !important;
+}
+.ink-saver-active table.marks-table th,
+.tpl-ink-saver-press table.marks-table th {
+  background: #FFFFFF !important;
+  color: #1B1917 !important;
+  border-bottom: 1.5px solid #1B1917 !important;
+}
+.ink-saver-active table.marks-table tbody tr:nth-child(even),
+.tpl-ink-saver-press table.marks-table tbody tr:nth-child(even) {
+  background: #FFFFFF !important;
+}
+.ink-saver-active .card-doc-title,
+.ink-saver-active .exam-session-pill,
+.tpl-ink-saver-press .card-doc-title,
+.tpl-ink-saver-press .exam-session-pill {
+  color: #1B1917 !important;
+}
+.ink-saver-active .frame-bg {
+  opacity: 0.16;
+  filter: grayscale(100%);
+}

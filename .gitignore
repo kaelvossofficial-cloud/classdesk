@@ -1,0 +1,33 @@
+# Dependencies & builds
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+
+# Python virtualenvs & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local runtime data, SQLite DB, user uploads & generated exports
+data/
+storage/
+exports/
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Temporary & OS files
+tmp/
+.DS_Store
+Thumbs.db
+*.log
